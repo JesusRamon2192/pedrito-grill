@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PedritoGrill | Cortes de Carne Nacional, Importación y Parrilla en Saltillo</title>
   <meta name="description" content="Catálogo PedritoGrill en Saltillo, México: carne cruda nacional toda la semana, cortes de importación Black Angus y cortes asados a la parrilla sábado y domingo.">
-  <link rel="stylesheet" href="styles.css?v=3.0">
-  <script src="data.js?v=3.0" defer></script>
-  <script src="app.js?v=3.0" defer></script>
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3.1">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=3.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.3">
+  <script src="data.js?v=3.3" defer></script>
+  <script src="app.js?v=3.3" defer></script>
 </head>
 <body>
   <!-- Encabezado principal con logo, nombre y botón de carrito -->
@@ -15,17 +19,13 @@
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Inicio de PedritoGrill">
         <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16.5 3C16.5 3 22 8.2 22 14.2C22 16.4 21 18.2 19.6 19.4C20.2 17.6 19.8 15.6 18.4 14.3C18.4 14.3 18.1 17.2 15.8 18.8C14.1 20 13.2 21.7 13.8 23.6C11.4 22.3 10 19.8 10 16.8C10 12.1 13.2 7.5 16.5 3Z" fill="url(#flameGrad)"/>
-            <path d="M6 25.5H26" stroke="#F97316" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M9 28.5H23" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="flameGrad" x1="16" y1="3" x2="16" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FB923C"/>
-                <stop offset="1" stop-color="#DC2626"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img
+            src="assets/img/logo-emblem.png?v=3.1"
+            alt=""
+            width="38"
+            height="38"
+            class="brand-logo-img"
+          >
         </span>
         <span class="brand-text">
           <strong id="brand-name" class="brand-title">PedritoGrill</strong>
@@ -63,19 +63,33 @@
   </header>
 
   <main id="inicio">
-    <!-- Hero breve enfocado en los 3 apartados -->
+    <!-- Hero breve enfocado en los 3 apartados y logo principal -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
-        <span class="hero-kicker">Carne Cruda · Importación Black Angus · Parrilla</span>
-        <h1 id="hero-title" class="hero-title">
-          Cortes selectos para tu <span class="text-ember">carne asada</span>
-        </h1>
-        <p id="hero-subtitle" class="hero-subtitle">
-          Carne nacional fresca toda la semana, cortes de importación USDA Choice y Prime, y cortes asados a la parrilla sábado y domingo sobre pedido.
-        </p>
-        <div class="hero-actions">
-          <a href="#catalogo" class="btn-hero">Explorar catálogo</a>
-          <span class="hero-note">Precios en MXN · Saltillo, MX</span>
+        <div class="hero-content">
+          <span class="hero-kicker">Carne Cruda · Importación Black Angus · Parrilla</span>
+          <h1 id="hero-title" class="hero-title">
+            Cortes selectos para tu <span class="text-ember">carne asada</span>
+          </h1>
+          <p id="hero-subtitle" class="hero-subtitle">
+            Carne nacional fresca toda la semana, cortes de importación USDA Choice y Prime, y cortes asados a la parrilla sábado y domingo sobre pedido.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-hero">Explorar catálogo</a>
+            <span class="hero-note">Precios en MXN · Saltillo, MX</span>
+          </div>
+        </div>
+
+        <div class="hero-brand-showcase">
+          <div class="hero-brand-card">
+            <img
+              src="assets/img/logo-full.png?v=3.1"
+              alt="Pedrito Grill Coahuilense"
+              width="501"
+              height="659"
+              class="hero-brand-logo"
+            >
+          </div>
         </div>
       </div>
     </section>
@@ -343,16 +357,21 @@
             </button>
 
             <div id="whatsapp-fallback" class="whatsapp-fallback" hidden>
-              <p class="fallback-text">¿No se abrió WhatsApp automáticamente?</p>
-              <a
-                id="whatsapp-fallback-link"
-                class="fallback-link"
-                href="#catalogo"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Toca aquí para abrir tu pedido en WhatsApp
-              </a>
+              <p class="fallback-text">¿No se abrió WhatsApp o prefieres copiarlo?</p>
+              <div class="fallback-actions">
+                <a
+                  id="whatsapp-fallback-link"
+                  class="fallback-link"
+                  href="#catalogo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir pedido en WhatsApp
+                </a>
+                <button type="button" id="copy-whatsapp-msg-btn" class="btn-copy-msg">
+                  Copiar mensaje
+                </button>
+              </div>
             </div>
           </div>
         </form>

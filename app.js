@@ -25,7 +25,8 @@
     carrito: [],
     confirmarVaciarTimer: null,
     confirmandoVaciar: false,
-    vistaDrawer: 'carrito' // 'carrito' | 'checkout'
+    vistaDrawer: 'carrito', // 'carrito' | 'checkout'
+    ultimoMensajeWhatsApp: ''
   };
 
   const dom = {
@@ -77,7 +78,8 @@
     checkoutTotal: document.getElementById('checkout-total'),
     checkoutShippingSummary: document.getElementById('checkout-shipping-summary'),
     whatsappFallback: document.getElementById('whatsapp-fallback'),
-    whatsappFallbackLink: document.getElementById('whatsapp-fallback-link')
+    whatsappFallbackLink: document.getElementById('whatsapp-fallback-link'),
+    copyWhatsappMsgBtn: document.getElementById('copy-whatsapp-msg-btn')
   };
 
   /**
@@ -714,27 +716,27 @@
   }
 
   /**
-   * Construye el mensaje de texto ordenado para enviar por WhatsApp.
+   * Construye el mensaje de texto ordenado y visual para enviar por WhatsApp.
    */
   function construirMensajeWhatsApp(datos) {
     const { subtotal } = calcularTotalesCarrito();
     const metodoPagoTexto =
-      datos.pago === 'transferencia' ? 'Transferencia' : 'Efectivo';
+      datos.pago === 'transferencia' ? '🏦 Transferencia' : '💵 Efectivo';
 
     const lineas = [
-      `*Nuevo pedido - ${CONFIG.nombre}*`,
-      '',
-      `*Cliente:* ${datos.nombre}`,
-      `*Teléfono:* ${datos.telefono}`,
+      `🔥 *NUEVO PEDIDO — ${CONFIG.nombre}* 🔥`,
+      '━━━━━━━━━━━━━━━━━━',
+      `👤 *Cliente:* ${datos.nombre}`,
+      `📞 *Teléfono:* ${datos.telefono}`,
       datos.entrega === 'recoger'
-        ? `*Entrega:* Recoger en ${CONFIG.puntoRecoleccion}`
-        : '*Entrega:* A domicilio',
+        ? `📍 *Entrega:* Recoger en ${CONFIG.puntoRecoleccion}`
+        : '🚚 *Entrega:* A domicilio',
       ...(datos.entrega === 'domicilio'
-        ? [`*Dirección:* ${datos.direccion}`]
+        ? [`🏠 *Dirección:* ${datos.direccion}`]
         : []),
-      `*Método de pago:* ${metodoPagoTexto}`,
-      '',
-      '*Detalle del pedido:*'
+      `💳 *Método de pago:* ${metodoPagoTexto}`,
+      '━━━━━━━━━━━━━━━━━━',
+      '🥩 *DETALLE DEL PEDIDO:*'
     ];
 
     estado.carrito.forEach((item) => {
@@ -742,24 +744,29 @@
         item.precioUnitario * item.cantidad
       );
       lineas.push(
-        `• ${item.cantidad}x ${item.nombre} (${item.apartadoLabel} · ${item.presentacionEtiqueta}) — ${subtotalLinea} ${CONFIG.moneda}`
+        `▪️ *${item.cantidad}x* ${item.nombre} _(${item.apartadoLabel} · ${item.presentacionEtiqueta})_ — *${subtotalLinea} ${CONFIG.moneda}*`
       );
     });
 
     lineas.push('');
-    lineas.push(`*Subtotal cortes:* ${formatearPrecioMXN(subtotal)} ${CONFIG.moneda}`);
+    lineas.push('💰 *RESUMEN:*');
+    lineas.push(`• Subtotal cortes: ${formatearPrecioMXN(subtotal)} ${CONFIG.moneda}`);
     lineas.push(
       datos.entrega === 'recoger'
-        ? '*Envío:* Sin costo (recoger)'
-        : `*Envío:* ${CONFIG.envioTexto}`
+        ? '• 📍 Envío: Sin costo (recoger)'
+        : `• 🚚 Envío: ${CONFIG.envioTexto}`
     );
     lineas.push(
-      `*Total cortes:* ${formatearPrecioMXN(subtotal)} ${CONFIG.moneda}`
+      `• 🔥 *Total cortes: ${formatearPrecioMXN(subtotal)} ${CONFIG.moneda}*`
     );
 
     if (datos.notas) {
-      lineas.push(`*Notas:* ${datos.notas}`);
+      lineas.push('');
+      lineas.push(`📝 *Notas:* ${datos.notas}`);
     }
+
+    lineas.push('');
+    lineas.push('¡Gracias por tu preferencia! 🙌');
 
     return lineas.join('\n');
   }
@@ -784,13 +791,28 @@
     }
 
     const mensaje = construirMensajeWhatsApp(datosValidados);
-    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+    estado.ultimoMensajeWhatsApp = mensaje;
+    // Se usa api.whatsapp.com/send directo para evitar que la redirección de wa.me corrompa emojis UTF-8
+    const urlWhatsApp = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${encodeURIComponent(mensaje)}`;
 
     dom.whatsappFallbackLink.setAttribute('href', urlWhatsApp);
     dom.whatsappFallback.hidden = false;
 
     window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
     mostrarToast('Pedido listo. Abriendo WhatsApp...');
+  }
+
+  /**
+   * Copia el mensaje generado al portapapeles como respaldo adicional.
+   */
+  function copiarMensajeWhatsApp() {
+    if (!estado.ultimoMensajeWhatsApp || !navigator.clipboard) {
+      return;
+    }
+    navigator.clipboard.writeText(estado.ultimoMensajeWhatsApp).then(
+      () => mostrarToast('Mensaje copiado con emojis listo para pegar en WhatsApp'),
+      () => mostrarToast('No se pudo copiar automáticamente; usa el botón Abrir en WhatsApp')
+    );
   }
 
   /**
@@ -1133,6 +1155,7 @@
       }
     });
     dom.checkoutForm.addEventListener('submit', manejarEnvioWhatsApp);
+    dom.copyWhatsappMsgBtn.addEventListener('click', copiarMensajeWhatsApp);
 
     document.addEventListener('keydown', (evento) => {
       if (evento.key === 'Escape' && !dom.cartDrawer.hidden) {
