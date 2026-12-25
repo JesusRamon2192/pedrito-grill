@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Corte Short Rib sobre tabla oscura">
+  <defs>
+    <radialGradient id="bgGlowSR" cx="50%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#451a0b"/>
+      <stop offset="50%" stop-color="#1c1411"/>
+      <stop offset="100%" stop-color="#0b0908"/>
+    </radialGradient>
+    <linearGradient id="slateSR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272220"/>
+      <stop offset="100%" stop-color="#120f0e"/>
+    </linearGradient>
+    <linearGradient id="meatSR" x1="0%" y1="0%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#581010"/>
+    </linearGradient>
+    <filter id="shadowSR" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGlowSR)"/>
+  <rect x="75" y="130" width="650" height="340" rx="22" fill="url(#slateSR)" stroke="#3a302b" stroke-width="2" filter="url(#shadowSR)"/>
+  <g transform="translate(400 300) rotate(-7) translate(-400 -300)" filter="url(#shadowSR)">
+    <!-- Tira alargada de Short Rib con marmoleo entre huesos -->
+    <path d="M 135 255 C 145 232, 240 222, 410 226 C 565 229, 645 238, 660 260 C 672 282, 664 338, 642 355 C 570 368, 250 366, 152 352 C 132 344, 126 282, 135 255 Z" fill="url(#meatSR)" stroke="#e7d3b5" stroke-width="4"/>
+    <!-- Secciones de hueso en la parte inferior -->
+    <g fill="#f5ebd8" stroke="#c5b296" stroke-width="2">
+      <ellipse cx="215" cy="342" rx="22" ry="11"/>
+      <ellipse cx="335" cy="345" rx="24" ry="11"/>
+      <ellipse cx="465" cy="345" rx="24" ry="11"/>
+      <ellipse cx="585" cy="340" rx="21" ry="10"/>
+    </g>
+    <!-- Vetas de grasa / marmoleo -->
+    <g stroke="#fde68a" stroke-opacity="0.52" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M 175 268 Q 270 250 390 266"/>
+      <path d="M 410 264 Q 525 254 620 272"/>
+      <path d="M 168 298 Q 285 288 425 302"/>
+      <path d="M 440 298 Q 545 292 628 308"/>
+      <path d="M 255 240 L 265 322"/>
+      <path d="M 385 238 L 395 324"/>
+      <path d="M 515 240 L 522 322"/>
+    </g>
+    <g fill="#ffffff" opacity="0.85">
+      <rect x="295" y="276" width="5" height="5" rx="1" transform="rotate(20 295 276)"/>
+      <rect x="470" y="282" width="6" height="6" rx="1.2" transform="rotate(35 470 282)"/>
+      <rect x="555" y="274" width="5" height="5" rx="1" transform="rotate(12 555 274)"/>
+    </g>
+  </g>
+</svg>

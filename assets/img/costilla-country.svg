@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Costilla Country sin hueso sobre tabla oscura">
+  <defs>
+    <radialGradient id="bgGlowCC" cx="50%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#451a0b"/>
+      <stop offset="50%" stop-color="#1c1411"/>
+      <stop offset="100%" stop-color="#0b0908"/>
+    </radialGradient>
+    <linearGradient id="slateCC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272220"/>
+      <stop offset="100%" stop-color="#120f0e"/>
+    </linearGradient>
+    <linearGradient id="meatCC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b1c1c"/>
+      <stop offset="55%" stop-color="#7c1919"/>
+      <stop offset="100%" stop-color="#4f0e0e"/>
+    </linearGradient>
+    <filter id="shadowCC" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGlowCC)"/>
+  <rect x="90" y="115" width="620" height="370" rx="22" fill="url(#slateCC)" stroke="#3a302b" stroke-width="2" filter="url(#shadowCC)"/>
+  <!-- Dos tiras gruesas de Costilla Country sin hueso -->
+  <g transform="translate(400 300) rotate(-6) translate(-400 -300)" filter="url(#shadowCC)">
+    <rect x="175" y="195" width="450" height="92" rx="28" fill="url(#meatCC)" stroke="#f3e5cc" stroke-width="4.5"/>
+    <rect x="185" y="308" width="440" height="92" rx="28" fill="url(#meatCC)" stroke="#f3e5cc" stroke-width="4.5"/>
+    <g stroke="#fde68a" stroke-opacity="0.52" stroke-width="2.8" fill="none" stroke-linecap="round">
+      <path d="M 215 232 Q 360 218 575 238"/>
+      <path d="M 212 258 Q 375 248 585 264"/>
+      <path d="M 225 344 Q 365 332 580 350"/>
+      <path d="M 222 372 Q 385 362 590 376"/>
+    </g>
+    <g fill="#ffffff" opacity="0.86">
+      <rect x="330" y="236" width="5.5" height="5.5" rx="1" transform="rotate(20 330 236)"/>
+      <rect x="485" y="246" width="5" height="5" rx="1" transform="rotate(35 485 246)"/>
+      <rect x="295" y="352" width="5.5" height="5.5" rx="1" transform="rotate(14 295 352)"/>
+      <rect x="455" y="358" width="6" height="6" rx="1.2" transform="rotate(42 455 358)"/>
+    </g>
+  </g>
+</svg>

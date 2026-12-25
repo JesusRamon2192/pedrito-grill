@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Gaonera de Rib Eye sobre tabla oscura">
+  <defs>
+    <radialGradient id="bgGlowG" cx="50%" cy="22%" r="75%">
+      <stop offset="0%" stop-color="#451a0b"/>
+      <stop offset="50%" stop-color="#1c1411"/>
+      <stop offset="100%" stop-color="#0b0908"/>
+    </radialGradient>
+    <linearGradient id="slateG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272220"/>
+      <stop offset="100%" stop-color="#120f0e"/>
+    </linearGradient>
+    <linearGradient id="meatG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9f1d1d"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#4c0d0d"/>
+    </linearGradient>
+    <filter id="shadowG" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGlowG)"/>
+  <rect x="90" y="115" width="620" height="370" rx="22" fill="url(#slateG)" stroke="#3a302b" stroke-width="2" filter="url(#shadowG)"/>
+  <!-- Corte mariposa característico de la Gaonera de Rib Eye -->
+  <g filter="url(#shadowG)">
+    <!-- Ala izquierda -->
+    <path d="M 396 245 C 365 182, 260 170, 200 218 C 150 258, 158 352, 218 395 C 276 435, 365 415, 396 356 Z" fill="url(#meatG)" stroke="#efe0c6" stroke-width="5"/>
+    <!-- Ala derecha -->
+    <path d="M 404 245 C 435 182, 540 170, 600 218 C 650 258, 642 352, 582 395 C 524 435, 435 415, 404 356 Z" fill="url(#meatG)" stroke="#efe0c6" stroke-width="5"/>
+    <!-- Unión central -->
+    <rect x="388" y="246" width="24" height="108" rx="8" fill="#881b1b"/>
+    <!-- Tapa de Rib Eye y marmoleo simétrico -->
+    <g stroke="#fde68a" stroke-opacity="0.5" stroke-width="2.6" fill="none" stroke-linecap="round">
+      <path d="M 225 245 Q 290 215 358 255"/>
+      <path d="M 212 292 Q 286 276 364 304"/>
+      <path d="M 228 345 Q 294 338 358 362"/>
+      <path d="M 575 245 Q 510 215 442 255"/>
+      <path d="M 588 292 Q 514 276 436 304"/>
+      <path d="M 572 345 Q 506 338 442 362"/>
+    </g>
+    <g fill="#ffffff" opacity="0.86">
+      <rect x="275" y="295" width="6" height="6" rx="1.2" transform="rotate(20 275 295)"/>
+      <rect x="515" y="285" width="6" height="6" rx="1.2" transform="rotate(35 515 285)"/>
+      <rect x="322" y="340" width="5" height="5" rx="1" transform="rotate(14 322 340)"/>
+      <rect x="468" y="335" width="5" height="5" rx="1" transform="rotate(42 468 335)"/>
+    </g>
+  </g>
+</svg>

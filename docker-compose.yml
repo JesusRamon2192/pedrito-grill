@@ -1,0 +1,10 @@
+services:
+  pedritogrill:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pedritogrill-web:latest
+    container_name: pedritogrill
+    restart: unless-stopped
+    ports:
+      - "8085:80"
