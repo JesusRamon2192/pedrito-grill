@@ -1,0 +1,45 @@
+# ==========================================================================
+# PedritoGrill - Reglas de exclusión para Git
+# ==========================================================================
+
+# Variables de entorno, tokens y certificados sensibles
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Notas internas y archivos temporales de desarrollo
+prompt.md
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Empaquetados y builds temporales
+*.zip
+*.tar.gz
+dist/
+build/
+.wrangler/
+node_modules/
+
+# Archivos del sistema operativo
+.DS_Store
+AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
